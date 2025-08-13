@@ -2,10 +2,17 @@ import express from "express";
 const app = express();
 export default app;
 
+import usersRouter from "#api/users";
+import tasksRouter from '#api/tasks'
+
 app.use(express.json());
 
+app.use("/users", usersRouter);
+app.use("/tasks", tasksRouter)
+
+//for route GET /
 app.get("/", (req, res) => {
-  res.send("works");
+  res.send("app level route: GET / works");
 });
 
 app.use((err, req, res, next) => {
